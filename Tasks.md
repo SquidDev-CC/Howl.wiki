@@ -58,4 +58,4 @@ sources:Main "Another.lua"
 Tasks:Combine("combine", sources, "build.lua", {"clean"})
 ```
 
-[Read more on dependencies.](Dependencies)
+You can read more on dependencies [here](Dependencies).
