@@ -9,7 +9,7 @@ sources:File "Another.lua"
 
 ## Dependency functions:
 
- - *Main:* `sources:Main(path)` Defines a 'core' file, one which is executed at the end of the combined file
+- *Main:* `sources:Main(path)` Defines a 'core' file, one which is executed at the end of the combined file
 - *File:* `sources:Main(path)` Defines a 'extension' file, which is executed in a sandbox.
 - *Export:* `sources:Export(shouldExport)` Set to true to use globals to store the files instead.
 - *Combine:* `sources:Combine(outputFile)` Combine the dependencies into one file.
