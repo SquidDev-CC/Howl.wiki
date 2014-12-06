@@ -24,7 +24,7 @@ Options:Get("verbose"):Default(true)
 All Argument types support the `:Default(value)` method, to set a default value.
 ### Parameter
 
-`Options:Parameter(name)` creates a parameter. This can take the form ``--key=value` or `-key value`.
+`Options:Parameter(name)` creates a parameter. This takes the form `-key value`.
 
  - `:Multi(multi)` Defines if the parameter can have a list of values instead.
  - `:Shortcut(shortcut)` Defines a shortcut for the value (`:Shortcut('k')` allows you to use `-k value` instead)
