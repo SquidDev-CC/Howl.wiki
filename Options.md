@@ -37,7 +37,7 @@ Whenever a value is changed the `OnChanged` event is called. You can listen to i
 Options:OnChanged(function(parser)
   print("Something changed")
 end)
-
+```
 This is used to update verbose printing, amongst other things.
 
 ## Utilities
