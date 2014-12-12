@@ -1,42 +1,30 @@
-Howl comes with an argument parser, which allows you to define options for a task:
+Arguments are parsed when the program launches in the following patterns:
 
+ - `--key=value` Sets the options `key` to be `value`
+ - `--key` Sets the option `key` to be true.
+ - `-vt` Sets the options `v` and `t` to be true.
+
+## Argument options
+All options can be called like:
 ```lua
-Tasks:Task "compile"(function()
-  Options:Parameter("output") 
-    :Shortcut("o")
-    :Default("build.lua")
-
-  -- Call Options:Options() to get the passed arguments
-  local output = Options:Options().output 
-
-  print("Compiling to " .. output)
-end)
+Options:Option("verbose")
+  :Alias("v")
+  :Default()
+```
+or
+```lua
+Options:Alias("verbose", "v")
+Options:Default("verbose")
 ```
 
-You can also define global options, in the main Howlfile, or define defaults for existing options:
+You can define the following values:
 
-```lua
-Options:Get("verbose"):Default(true)
-```
+ - `:Default(defaultValue = true)` Sets the default value
+ - `:Alias(alias)` Sets an alias, multiple aliases can be used
+ - `:TakesValue(takesValue = true)` Sets if this option has a value passed to it (used in printing help messages)
+ - `:Description(description)` Sets the description of the option (used in printing help messages)
 
-## Argument types
+## Getting values
 
-All Argument types support the `:Default(value)` method, to set a default value.
-### Parameter
-
-`Options:Parameter(name)` creates a parameter. This takes the form `-key value`.
-
- - `:Multi(multi)` Defines if the parameter can have a list of values instead.
- - `:Shortcut(shortcut)` Defines a shortcut for the value (`:Shortcut('k')` allows you to use `-k value` instead)
-
-### Switch
-
-`Options:Switch(name)` creates a switch. This takes the form `-name`. Using `-not-name` turns the value to false instead, if the default is true.
-
- - `:Shortcut(shortcut)`. Defines a shortcut for the value (`:Shortcut('k')` allows you to use `-k` instead). To turn a value off with a shortcut you can prefix `n` to it. (`-nk`).
-
-### Argument
-
-`Options:Argument(name)` creates an argument. This takes the form `value`.
-
- - `:Count(count)` define the number of times this value occurs, use `*` to have an infinite amount.
+ - `:Get(default)` Gets the option, if no value is passed, and no default value is set then it will return the value of `default`.
+ - `:Ensure()` Errors if the value is not passed, returns the resulting value.
