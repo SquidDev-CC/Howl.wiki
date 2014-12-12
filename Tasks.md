@@ -59,3 +59,27 @@ Tasks:Combine("combine", sources, "build.lua", {"clean"})
 ```
 
 You can read more on dependencies [here](Dependencies).
+
+### Minify
+There are multiple ways to minify files:
+
+#### The minify all task:
+This allows you to define a task that can minify any file based on a wildcard.
+```lua
+-- All these arguments are optional
+-- We define a task called _minify that reads in anything called
+-- *.lua and produces a *.min.lua file
+Tasks:MinifyAll("_minify", "wild:*.lua", "wild:*.min.lua")
+
+-- So now we can do
+Tasks:AddTask "minify"
+	:Requires(File "Result.min.lua")
+	:Description("Produces a minified version of the code")
+-- And it runs any task needed to create Result.min.lua and minifies it
+```
+
+#### The normal minify task
+This is much more simple, but much less flexible:
+```lua
+Tasks:Minify("minify", "Result.lua", "Result.min.lua", {"combine"})
+```
