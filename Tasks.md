@@ -20,7 +20,7 @@ end)
 You can also chains functions together:
 
 ```lua
-Task:Task "test"(function()
+Tasks:Task "test"(function()
 	print("Running tests")
 end)
 	:Depends("compile")
@@ -30,13 +30,58 @@ end)
 You can also use the `Tasks:AddTask` function. This also supports chaining:
 
 ```lua
-TaskRunner:AddTask("test", {"compile"}, function()
+Tasks:AddTask("test", {"compile"}, function()
 	print("running tests")
 end):Description("Compile and run tests")
 ```
 
+### Notes on dependencies
+Files can depend on a file like so:
+
+```lua
+Tasks:Task "test"(function()
+  print("Running tests")
+end
+	:Depends("aTask")
+    :Depends({"Many", "Tasks"})
+```
+
+However you can also depend on a file. This will attempt to find a task that creates `something.lua` or use it if it exists already.
+
+```lua
+Tasks:Task "test"(function()
+  print("Running tests with something.lua")
+end
+	:Requires("something.lua")
+```
+
+You can define tasks that create files with `:Produces`
+
+```lua
+Tasks:Task "combine"(function()
+  print("Combining files into something.lua")
+end
+	:Produces("something.lua")
+```
+You can also define tasks that read in files, and produce other files:
+
+```lua
+Tasks:Task "minify"(function(input, output)
+  print("Transforming " .. input .. " into " .. output)
+end
+	:Maps("something.lua", "something.min.lua")
+    -- or use wildcards
+    :Maps("wild:*.lua", "wild:*.min.lua")
+    -- or use patterns. Note, the capturing group
+    -- should be in the output field.
+    :Maps("ptrn:%1%.lua", "ptrn:(.*)%.min%.lua")
+```
+
+You can use multiple maps functions
+
+
 ## Predefined tasks
-Some tasks have predefined functions. These normally follow the pattern `Tasks::TypeName(name, options, taskDependencies)`
+Some tasks have predefined functions. These normally follow the pattern `Tasks:TypeName(name, options, taskDependencies)`
 
 ### Clean
 Clean removes a directory/file from the filesystem. It is worth noting that the directory is global, so you must use `fs.combine`
