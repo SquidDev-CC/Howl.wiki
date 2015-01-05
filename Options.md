@@ -4,32 +4,23 @@ Arguments are parsed when the program launches in the following patterns:
  - `--key` Sets the option `key` to be true.
  - `-vt` Sets the options `v` and `t` to be true.
 
-## Argument options
-All options can be called like:
+## Handling options
+Options do not need to be explicitly added, but it is recommended as some features (aliases, using `-vt` style arguments) will not be available.
+
+All functions can be called in two ways:
 ```lua
-Options:Option("verbose")
-  :Alias("v")
-  :Default()
+Options:Description("verbose", "Print verbose output")
+-- or
+Options:Option "verbose"
+    :Description "Print verbose output"
 ```
-or
-```lua
-Options:Alias("verbose", "v")
-Options:Default("verbose")
-```
+The first is suggested for single setters, the second for multiple settings.
 
-You can define the following values:
-
- - `:Default(defaultValue = true)` Sets the default value
- - `:Alias(alias)` Sets an alias, multiple aliases can be used
- - `:TakesValue(takesValue = true)` Sets if this option has a value passed to it (used in printing help messages)
- - `:Description(description)` Sets the description of the option (used in printing help messages)
-
-## Getting values
-
- - `:Get(default)` Gets the option, if no value is passed, and no default value is set then it will return the value of `default`.
- - `:Ensure()` Errors if the value is not passed, returns the resulting value.
-
-You can also use `Options:Arguments()` To get a list of non 'option style' parameters passed
+### Properties
+ - *Default:* `:Default(value or true)` Set the default value
+ - *Alias:* `:Alias(alias)` Add an alias the command
+ - *Description:* `:Description(description)` Set the description (for help contents)
+ - *TakesValue:* `:TakesValue(takesValue)` If the argument takes a value (for help contents)
 
 ## Callbacks
 Whenever a value is changed the `OnChanged` event is called. You can listen to it with:
