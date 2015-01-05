@@ -5,7 +5,7 @@ The simplest way to define a task is through the `Tasks:Task` functions
 
 ```lua
 Tasks:Task "compile"(function()
-	print("Compiling now...")
+    print("Compiling now...")
 end)
 ```
 
@@ -13,7 +13,7 @@ You can define dependencies:
 
 ```lua
 Tasks:Task "test"({"compile"}, function()
-	print("Running tests")
+    print("Running tests")
 end)
 ```
 
@@ -21,17 +21,17 @@ You can also chains functions together:
 
 ```lua
 Tasks:Task "test"(function()
-	print("Running tests")
+    print("Running tests")
 end)
-	:Depends("compile")
-	:Description("Compile and run tests")
+    :Depends("compile")
+    :Description("Compile and run tests")
 ```
 
 You can also use the `Tasks:AddTask` function. This also supports chaining:
 
 ```lua
 Tasks:AddTask("test", {"compile"}, function()
-	print("running tests")
+    print("running tests")
 end):Description("Compile and run tests")
 ```
 
@@ -40,9 +40,9 @@ Files can depend on a file like so:
 
 ```lua
 Tasks:Task "test"(function()
-  print("Running tests")
+    print("Running tests")
 end
-	:Depends("aTask")
+    :Depends("aTask")
     :Depends({"Many", "Tasks"})
 ```
 
@@ -50,26 +50,26 @@ However you can also depend on a file. This will attempt to find a task that cre
 
 ```lua
 Tasks:Task "test"(function()
-  print("Running tests with something.lua")
+    print("Running tests with something.lua")
 end
-	:Requires("something.lua")
+    :Requires("something.lua")
 ```
 
 You can define tasks that create files with `:Produces`
 
 ```lua
 Tasks:Task "combine"(function()
-  print("Combining files into something.lua")
+    print("Combining files into something.lua")
 end
-	:Produces("something.lua")
+    :Produces("something.lua")
 ```
 You can also define tasks that read in files, and produce other files:
 
 ```lua
 Tasks:Task "minify"(function(input, output)
-  print("Transforming " .. input .. " into " .. output)
+    print("Transforming " .. input .. " into " .. output)
 end
-	:Maps("something.lua", "something.min.lua")
+    :Maps("something.lua", "something.min.lua")
     -- or use wildcards
     :Maps("wild:*.lua", "wild:*.min.lua")
     -- or use patterns. Note, the capturing group
@@ -103,6 +103,8 @@ sources:Main "Another.lua"
 Tasks:Combine("combine", sources, "build.lua", {"clean"})
 ```
 
+This also takes the additional option of `:Verify(verify)`. If set to true this will verify sources with `loadstring` to ensure that they are valid Lua sources.
+
 You can read more on dependencies [here](Dependencies).
 
 ### Minify
@@ -126,5 +128,5 @@ Tasks:AddTask "minify"
 #### The normal minify task
 This is much more simple, but much less flexible:
 ```lua
-Tasks:Minify("minify", "Result.lua", "Result.min.lua", {"combine"})
+Tasks:Minify("minify", "Result.lua", "Result.min.lua")
 ```
